@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "23cac11c75ccef0d65564095edd5ad2acf832d9234d3eb0feabb409da3f80a0c",
-      "source": {
-        "revision": "d62f8d8549b3254fe67251309580de4f7c7de16f",
-        "path": "README.md",
-        "sha256": "6b1f57c35cc64b59142b634d69a2d17e526d80290b8d2f6ce1692c84d0ed2a6d",
-        "authors": [
-          "Cristina Ballantine",
-          "George Beck",
-          "Mircea Merca"
-        ],
-        "locator": "Partitions and elementary symmetric polynomials - an experimental approach, arXiv 2408.13346v1, Section 4, Conjecture 3.",
-        "prior_credit": "Ballantine, Beck and Merca posed the strict-length conjecture in the cited arXiv version. Devnani and Eyyunni later restated the strict bound. Vixail Hadelyn, Harper Niergarth, Weiyou Li and Wenhui Li gave same-weight counterexamples for every degree at least three. Rohith Thomas and Katherine Tung independently obtained counterexamples in degree three."
-      },
       "reading": {
         "en": {
           "statement": "For every pair of integers $j\\ge 3$ and $n\\ge 0$, $\\operatorname{pre}_j$ is injective on the partitions of $n$ whose lengths are strictly greater than $j$. In particular, if two such partitions $\\lambda,\\mu$ have $\\operatorname{pre}_j(\\lambda)=\\operatorname{pre}_j(\\mu)$, then $\\lambda=\\mu$.",
@@ -37,7 +23,45 @@
           "title": "严格长度界下高阶部件乘积像的单射性",
           "value": "形式化原猜想对两个输入的严格长度界，以便核验定义域内的同权等像反例。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Degree three is included. At weight zero and more generally when the weight is at most the degree, there are no admissible partitions. A length equal to the degree is excluded. The smallest permitted length is one greater than the degree.",
+        "correspondence": {
+          "conclusion": "The two partitions have the same list of parts.",
+          "correspondence": "The universally quantified implication is injectivity on the specified domain for a fixed weight and degree. The two explicit strict inequalities impose v1's length condition separately on the inputs.",
+          "definitions": "The degree-j image is the multiset of products over choices of j distinct positions. Weakly decreasing positive lists represent partitions, and list length is the number of parts.",
+          "hypotheses": "The degree is at least three. Both lists are partitions of a single natural weight and each list has length strictly greater than the degree. The implication assumes equality of their degree-j images.",
+          "reviewer": "site-review-w3GrZ97iH-yUNfmTQ_mJAbbvLwSH2wHMaMzWvImmS0w",
+          "scope": "The review supports the frozen formulation of the v1 conjecture. The accepted references give counterexamples inside its strict domain. The equal-length boundary cases concern a broader domain and are outside this formulation. https://arxiv.org/html/2606.00420v3#S1.Thmtheorem2 https://arxiv.org/html/2606.19796v1#S1.Thmtheorem3",
+          "source_statement": "Ballantine, Beck and Merca, arXiv:2408.13346v1 §4 Conjecture 3, using the partition convention of §1 and the positional product-image definition in §4. https://arxiv.org/html/2408.13346v1#Thmconjecture3"
+        },
+        "dependencies": "The target imports Mathlib and uses natural-number arithmetic, lists, and multisets. Its partition and product-image predicates are defined locally. The external papers supply mathematical context and results for this static source review.",
+        "domains": "The weight and degree are natural numbers. Each partition is a finite weakly decreasing list with positive entries and the given sum. Image elements occur with their positional multiplicities.",
+        "evidence": {
+          "audit_sha256": "b0a0ed3206b9d715de41c40fa1084daeae598ea0139168e4faa0436d398ff326",
+          "owner_pull_request": 1,
+          "proposal_sha256": "38e99797b8df8e717cb7848887dc12bca4d5bd064199b400919218d134af2319"
+        },
+        "nonvacuity": "At degree three, two distinct partitions of weight six with length four are already admissible. The cited pairs at weights 234 and 98 are length-six examples where equal images occur despite different inputs.",
+        "preparer": "site-publication-d62f8d8549b3254fe67251309580de4f7c7de16f",
+        "reviewer": "site-review-w3GrZ97iH-yUNfmTQ_mJAbbvLwSH2wHMaMzWvImmS0w",
+        "source_sha256": "6b1f57c35cc64b59142b634d69a2d17e526d80290b8d2f6ce1692c84d0ed2a6d",
+        "target_digest": "23cac11c75ccef0d65564095edd5ad2acf832d9234d3eb0feabb409da3f80a0c"
+      },
+      "source": {
+        "authors": [
+          "Cristina Ballantine",
+          "George Beck",
+          "Mircea Merca"
+        ],
+        "locator": "Partitions and elementary symmetric polynomials - an experimental approach, arXiv 2408.13346v1, Section 4, Conjecture 3.",
+        "path": "README.md",
+        "prior_credit": "Ballantine, Beck and Merca posed the strict-length conjecture in the cited arXiv version. Devnani and Eyyunni later restated the strict bound. Vixail Hadelyn, Harper Niergarth, Weiyou Li and Wenhui Li gave same-weight counterexamples for every degree at least three. Rohith Thomas and Katherine Tung independently obtained counterexamples in degree three.",
+        "revision": "d62f8d8549b3254fe67251309580de4f7c7de16f",
+        "sha256": "6b1f57c35cc64b59142b634d69a2d17e526d80290b8d2f6ce1692c84d0ed2a6d"
+      },
+      "state": "ready",
+      "target_digest": "23cac11c75ccef0d65564095edd5ad2acf832d9234d3eb0feabb409da3f80a0c"
     }
   }
 }

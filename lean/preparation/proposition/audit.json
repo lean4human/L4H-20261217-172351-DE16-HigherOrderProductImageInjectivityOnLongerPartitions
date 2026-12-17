@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list meets these conditions at weight zero. Any nonempty list satisfying positivity has strictly positive sum.",
+      "clause": "partition-definition",
+      "conclusion": "The predicate holds exactly for the canonical list representation of a partition of the given weight.",
+      "definitions": "For an earlier entry a and a later entry b, List.Pairwise requires b ≤ a. In a list of naturals, excluding zero makes every part positive. The sum equality sets the weight.",
+      "dependencies": "List.Pairwise, list membership and List.sum on ℕ.",
+      "hypotheses": "Weak decrease, positive parts and the prescribed sum are all required.",
+      "nonvacuity": "At weight four, both [3, 1] and [2, 2] satisfy the predicate, including weak decrease through repeated parts.",
+      "quantifiers": "The predicate takes any natural weight and any finite list of natural entries. It is applied separately to each input.",
+      "scope_and_credit": "The partition convention is stated by Ballantine, Beck and Merca in v1 §1 and used in §4. https://arxiv.org/html/2408.13346v1#S1.p1.1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero branch supplies the empty product one for the recursion. At positive degree an empty input supplies no choices. Choosing all positions produces one product.",
+      "clause": "positional-products",
+      "conclusion": "By induction on the input list, each positional choice contributes exactly one occurrence, with the same product as in the source.",
+      "definitions": "For positive degree, the recursion splits the subsets of positions into those containing the first position and those skipping it. Choosing the first position multiplies each degree-one-smaller tail product by its value. List concatenation accounts for both branches.",
+      "dependencies": "The local recursion uses List.map, concatenation and multiplication in ℕ.",
+      "hypotheses": "Each increasing choice of exactly the specified number of distinct positions contributes its product. Equal entries at separate positions remain separately selectable.",
+      "nonvacuity": "At degree three the four triples from [2, 1, 1, 1] yield three occurrences of 2 and one of 1.",
+      "quantifiers": "The image definition applies to each input list and each positive degree. The theorem instance uses a quantified degree at least three.",
+      "scope_and_credit": "The increasing index range and the description as monomials of the elementary symmetric polynomial in v1 §4 fix the intended final index as i_j. https://arxiv.org/html/2408.13346v1#S4.p1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty multiset represents the empty image. With exactly as many positions as the degree, the image has one occurrence.",
+      "clause": "image-multiplicity",
+      "conclusion": "Equal multisets give exactly the same image partition in the paper's convention.",
+      "definitions": "Coercing the list to Multiset ℕ forgets enumeration order and preserves each occurrence. Sorting those same occurrences would recover the source's image as a partition.",
+      "dependencies": "ballantinePositionalProducts and the list-to-multiset coercion from Mathlib.",
+      "hypotheses": "Image equality compares all product counts. The position choices can produce repeated products.",
+      "nonvacuity": "At degree three the verified weight-98 collision has six distinct product values and twenty total occurrences.",
+      "quantifiers": "The image comparison is between the two product multisets at the same fixed degree, for every admissible pair of inputs.",
+      "scope_and_credit": "The original v1 §4 specifies a multiset of parts. https://arxiv.org/html/2408.13346v1#S4.p1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict domain of Conjecture 3 requires both lengths to exceed the degree, so every admissible image is nonempty. The general image definition still agrees with v1 on short inputs.",
+      "clause": "empty-image",
+      "conclusion": "The recursion returns the empty list, which gives the empty multiset.",
+      "definitions": "On both recursive branches a degree larger than the current list length leaves a requested degree larger than the tail length. Induction reaches the positive-degree empty-list branch.",
+      "dependencies": "The positive-degree empty-list branch, the two recursive calls on the tail and the conversion to a multiset.",
+      "hypotheses": "The degree is positive and the number of positions is smaller than the requested degree.",
+      "nonvacuity": "At degree three [2, 1] has empty image, while the admissible [2, 1, 1, 1] has four occurrences.",
+      "quantifiers": "For every positive degree larger than the input length, on either input.",
+      "scope_and_credit": "The short-input rule is explicit in v1 §4. https://arxiv.org/html/2408.13346v1#S4.p1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If n ≤ j, positivity bounds each length by n and the domain is empty. At n = j + 1, the list of j + 1 ones is admissible. Length exactly j is outside the v1 domain.",
+      "clause": "strict-degree-and-length-domain",
+      "conclusion": "The hypotheses select exactly the v1 domain of a fixed weight and degree with both lengths strictly larger than that degree.",
+      "definitions": "List.length counts the number of parts. Both weight predicates use the same n. The image takes the common parameter j.",
+      "dependencies": "The local partition predicate, List.length and natural-number order. The image cardinality at length ℓ is binomial(ℓ, j).",
+      "hypotheses": "Both lists are weakly decreasing, positive and of weight n. Each list separately satisfies j < length.",
+      "nonvacuity": "At j = 3 and n = 6, [3, 1, 1, 1] and [2, 2, 1, 1] are distinct admissible partitions of length four. They have different triple-product images.",
+      "quantifiers": "For each natural degree j at least three and each natural weight n, both partition lists are universally quantified. Either input can have any length satisfying its own strict inequality.",
+      "scope_and_credit": "V1 §4 Conjecture 3 fixes the strict bound. Devnani and Eyyunni's Conjecture 1.4 gives the fixed-length formulation. On the allowed domain and at fixed positive degree, binomial(ℓ, j) increases strictly with ℓ since the first difference is binomial(ℓ, j − 1) > 0. Equal images thus force equal lengths, making the formulations equivalent. Their Theorem 1.3 gives collisions at length equal to the degree, outside the strict domain. https://arxiv.org/html/2408.13346v1#Thmconjecture3 https://arxiv.org/html/2604.17424v1#S1.p3 https://arxiv.org/html/2604.17424v1#S1.Thmtheorem4 https://arxiv.org/html/2604.17424v1#S1.Thmtheorem3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight zero the only partition has length zero and is excluded by the strict domain. The length-equals-degree triple-product collision [9, 2, 2] versus [6, 6, 1] at weight 13 lies outside the statement. The cited length-six collisions at degree three lie inside it.",
+      "clause": "injectivity-implication",
+      "conclusion": "The final implication asserts equality of the input lists, the injectivity condition of the original conjecture.",
+      "definitions": "Source-image equality corresponds to equality of the two multisets of positional products. Equality of the inputs is equality of their weakly decreasing lists.",
+      "dependencies": "The implication uses only the local partition and image definitions. Mathematical disproof evidence is Hadelyn, Niergarth, Weiyou Li and Wenhui Li's Theorem 1.2, Lemma 2.2 and Remark 4.11, and Thomas and Tung's Theorem 1.3 and §3.1, Example 3.1.",
+      "hypotheses": "Both lists have the common weight, both lengths exceed j, and their degree-j product multisets are equal.",
+      "nonvacuity": "All hypotheses hold and the conclusion fails at weight 234 for [90, 50, 45, 25, 12, 12] and [75, 75, 36, 20, 18, 10], and at weight 98 for [40, 16, 16, 16, 5, 5] and [32, 32, 10, 10, 10, 4]. Each pair consists of distinct, weakly decreasing lists of six positive parts with equal sum. Independent positional enumeration gives matching counts for all twenty triple products on each side.",
+      "quantifiers": "Every pair of admissible lists at each degree j at least three and each common natural weight n.",
+      "scope_and_credit": "Ballantine, Beck and Merca posed the v1 conjecture. Hadelyn, Niergarth, Weiyou Li and Wenhui Li construct same-weight collisions of length 2j for every j at least three, hence strictly within the v1 domain. Thomas and Tung independently construct degree-three collisions in the strict domain. Sun §1 attributes the two results accordingly. https://arxiv.org/html/2408.13346v1#Thmconjecture3 https://arxiv.org/html/2606.00420v3#S1.Thmtheorem2 https://arxiv.org/html/2606.00420v3#S2.Thmtheorem2 https://arxiv.org/html/2606.00420v3#S4.Thmtheorem11 https://arxiv.org/html/2606.19796v1#S1.Thmtheorem3 https://arxiv.org/html/2606.19796v1#S3.SS1 https://arxiv.org/html/2609.21922v1#S1.p6",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "38e99797b8df8e717cb7848887dc12bca4d5bd064199b400919218d134af2319",
+  "repository": "lean4human/L4H-20261217-172351-DE16-HigherOrderProductImageInjectivityOnLongerPartitions",
+  "reviewer_operation": "site-review-w3GrZ97iH-yUNfmTQ_mJAbbvLwSH2wHMaMzWvImmS0w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "V1 §4 Conjecture 3, its image definition and the partition convention of §1 account for every part of the frozen target, including the strict length condition on both lists and the one-way injectivity implication. Devnani and Eyyunni's Conjecture 1.4 is equivalent by the strict increase of the image cardinality with the number of parts at fixed degree. Their Theorem 1.3 supplies length-equals-degree collisions outside v1. Hadelyn, Niergarth, Weiyou Li and Wenhui Li's Theorem 1.2 supplies infinitely many same-weight pairs of length twice the degree for each degree from three onward, with Lemma 2.2 giving the image-preserving property at that length. Thomas and Tung's Theorem 1.3 and §3.1 independently disprove the degree-three instance. Positional enumeration confirms the weight-234 and weight-98 examples with all multiplicities. This is a static audit of the source correspondence, including the accepted references and the conjecture's mathematical disproof. https://arxiv.org/html/2408.13346v1#Thmconjecture3 https://arxiv.org/html/2604.17424v1#S1.Thmtheorem4 https://arxiv.org/html/2606.00420v3#S4.Thmtheorem11 https://arxiv.org/html/2606.19796v1#S3.SS1",
+  "source_digest": "6b1f57c35cc64b59142b634d69a2d17e526d80290b8d2f6ce1692c84d0ed2a6d",
+  "target_id": "proposition"
+}
