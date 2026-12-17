@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-172351-DE16-HigherOrderProductImageInjectivityOnLongerPartitions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "23cac11c75ccef0d65564095edd5ad2acf832d9234d3eb0feabb409da3f80a0c",
+      "source": {
+        "revision": "d62f8d8549b3254fe67251309580de4f7c7de16f",
+        "path": "README.md",
+        "sha256": "6b1f57c35cc64b59142b634d69a2d17e526d80290b8d2f6ce1692c84d0ed2a6d",
+        "authors": [
+          "Cristina Ballantine",
+          "George Beck",
+          "Mircea Merca"
+        ],
+        "locator": "Partitions and elementary symmetric polynomials - an experimental approach, arXiv 2408.13346v1, Section 4, Conjecture 3.",
+        "prior_credit": "Ballantine, Beck and Merca posed the strict-length conjecture in the cited arXiv version. Devnani and Eyyunni later restated the strict bound. Vixail Hadelyn, Harper Niergarth, Weiyou Li and Wenhui Li gave same-weight counterexamples for every degree at least three. Rohith Thomas and Katherine Tung independently obtained counterexamples in degree three."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $j\\ge 3$ and $n\\ge 0$, $\\operatorname{pre}_j$ is injective on the partitions of $n$ whose lengths are strictly greater than $j$. In particular, if two such partitions $\\lambda,\\mu$ have $\\operatorname{pre}_j(\\lambda)=\\operatorname{pre}_j(\\mu)$, then $\\lambda=\\mu$.",
+          "title": "Injectivity of higher-order product images on longer partitions",
+          "value": "Formalizes the original strict length bound for both inputs and makes it possible to verify same-weight collisions within that domain."
+        },
+        "zh": {
+          "statement": "对每一对整数 $j\\ge 3$、$n\\ge 0$，映射 $\\operatorname{pre}_j$ 在 $n$ 的长度严格大于 $j$ 的分拆上是单射。也就是说，若两个这样的分拆 $\\lambda,\\mu$ 满足 $\\operatorname{pre}_j(\\lambda)=\\operatorname{pre}_j(\\mu)$，则 $\\lambda=\\mu$。",
+          "title": "严格长度界下高阶部件乘积像的单射性",
+          "value": "形式化原猜想对两个输入的严格长度界，以便核验定义域内的同权等像反例。"
+        }
+      }
+    }
+  }
 }
